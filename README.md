@@ -6,8 +6,13 @@ working HTML page back: real markup, a real CSS grid, and text you can edit.
 ![A sketch and the page it produced](examples/landing_sketch.jpg)
 ![The generated page](examples/landing_render.jpg)
 
-*Left: the sketch the pipeline was given (synthesised for the tests, see below).
-Right: the page it generated from it.*
+*Top: the sketch the pipeline was given (synthesised for the tests, see below).
+Bottom: the page it generated from it.*
+
+![The app](examples/app.png)
+
+*The app: drop a photo or shoot one, then see the rectified sketch, the regions
+that were detected, the page itself and a download button.*
 
 ## What it does
 
