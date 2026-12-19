@@ -1,0 +1,8 @@
+# Runtime. CPU only: no GPU, no API key, no model downloads.
+opencv-python-headless==5.1.0
+numpy==2.2.6
+Pillow==12.3.0
+PyYAML==5.4.1
+fastapi==0.162.5
+uvicorn==0.54.0
+python-multipart==0.0.32

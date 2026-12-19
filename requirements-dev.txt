@@ -1,0 +1,6 @@
+-r requirements.txt
+pytest==9.2.0
+httpx==0.29.0
+# Only needed to draw the synthetic Arabic test sketches
+arabic-reshaper==3.1.0
+python-bidi==0.6.12

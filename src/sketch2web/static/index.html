@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>من الورقة إلى صفحة</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <div>
+      <h1>من الورقة إلى صفحة</h1>
+      <p>ارسم شكل الصفحة بقلم، صوّرها، وطلع صفحة HTML شغالة.</p>
+    </div>
+  </div>
+  <div class="steps">
+    <span>١ ارسم</span><span>٢ صوّر</span><span>٣ نزّل الصفحة</span>
+  </div>
+</header>
+
+<main>
+  <section class="panel drop" id="drop">
+    <input type="file" id="file" accept="image/*" hidden>
+    <div class="drop-inner">
+      <svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true">
+        <path d="M10 34l10-12 7 8 5-5 8 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+        <rect x="6" y="8" width="36" height="32" rx="5" fill="none" stroke="currentColor" stroke-width="2.6"/>
+      </svg>
+      <p class="drop-title">اسحب صورة الرسم هنا، أو</p>
+      <div class="actions">
+        <button class="btn" id="pick" type="button">اختار صورة</button>
+        <button class="btn ghost" id="shoot" type="button">صوّر بالكاميرا</button>
+      </div>
+      <p class="hint">صورة واحدة كاملة للورقة. الضوء الجانبي مش مشكلة، وميل الكاميرا مش مشكلة.</p>
+    </div>
+    <video id="video" playsinline hidden></video>
+    <div class="shoot-bar" id="shoot-bar" hidden>
+      <button class="btn" id="capture" type="button">خد الصورة</button>
+      <button class="btn ghost" id="cancel" type="button">إلغاء</button>
+    </div>
+  </section>
+
+  <section class="panel busy" id="busy" hidden>
+    <div class="spinner" aria-hidden="true"></div>
+    <p>بنقرا الرسم…</p>
+  </section>
+
+  <section class="panel error" id="error" hidden>
+    <p id="error-text"></p>
+  </section>
+
+  <section class="result" id="result" hidden>
+    <div class="pair">
+      <figure>
+        <img id="sketch-img" alt="الرسم بعد التصحيح">
+        <figcaption>الرسم بعد ما اتعدّل منظوره</figcaption>
+      </figure>
+      <figure>
+        <img id="overlay-img" alt="المناطق اللي اتقريت">
+        <figcaption>اللي النظام شافه: صناديق، سطور، صور</figcaption>
+      </figure>
+    </div>
+
+    <div class="stats" id="stats"></div>
+
+    <div class="viewer">
+      <div class="viewer-head">
+        <h2>الصفحة</h2>
+        <div class="actions">
+          <a class="btn" id="download" href="#" download>نزّل HTML</a>
+          <a class="btn ghost" id="open-tab" href="#" target="_blank" rel="noopener">افتح في تاب</a>
+        </div>
+      </div>
+      <iframe id="frame" title="الصفحة الناتجة"></iframe>
+    </div>
+
+    <div class="labels">
+      <h2>الكلام اللي على الصفحة</h2>
+      <p class="hint">النظام مش بيقرا الخط، فبيحط كلام مكان النص. اكتب هنا اللي انت عايزه وهيحدّث الصفحة.</p>
+      <div id="label-list"></div>
+    </div>
+  </section>
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

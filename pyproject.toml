@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sketch2web"
+version = "1.0.0"
+description = "A photographed page sketch becomes a working HTML page."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "opencv-python-headless==5.1.0",
+    "numpy==2.2.6",
+    "Pillow==12.3.0",
+    "PyYAML==5.4.1",
+    "fastapi==0.162.5",
+    "uvicorn==0.54.0",
+    "python-multipart==0.0.32",
+]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+sketch2web = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

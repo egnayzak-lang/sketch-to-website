@@ -1,0 +1,83 @@
+# sketch-to-website configuration.
+#
+# Every value can be overridden without touching code:
+#   --config path/to/other.yaml          a whole file
+#   --set page.target_width=1200         one key, repeatable (headless CLI)
+# Only the keys you include are replaced; the rest come from these defaults.
+
+page:
+  target_width: 1600        # the rectified page is scaled to this width
+  max_input_width: 2400     # bigger photos are downscaled before any work
+  detect_sheet: true        # find the sheet of paper in the photo
+  min_sheet_area: 0.16      # a sheet must cover this share of the frame
+  border_trim: 0.012        # margin dropped when no sheet is found
+  min_contrast: 16.0        # paper must be this much brighter than the desk
+  min_paper_level: 120.0
+
+ink:
+  background_kernel: 61     # illumination estimate; larger than the widest stroke
+  sauvola_window: 35        # local binarisation window
+  sauvola_k: 0.24           # higher = more sensitive to faint ink
+  min_component_area: 14    # specks smaller than this are noise
+  max_component_area_frac: 0.30
+  max_ink_fraction: 0.35
+
+segment:
+  struct_kernel_frac: 0.05      # stroke length that counts as a rule
+  struct_kernel_short_frac: 0.012  # ...and as a box side
+  struct_kernel_min: 45
+  rect_border_coverage: 0.62    # share of a box's outline that must be inked
+  border_blank_px: 10.0         # how much of a box border to remove from text
+  line_thickness_max: 14
+  text_gap_factor: 1.15         # horizontal gap allowed inside one text line
+  text_overlap_min: 0.45
+  paragraph_gap_factor: 0.80
+  paragraph_align_px: 24
+  min_line_height: 6
+  min_line_width_frac: 0.008
+  rect_min_area_frac: 0.0018
+  rect_max_area_frac: 0.92
+  rect_eps_frac: 0.035
+  rect_dilate: 5
+  diagonal_frac: 0.45           # diagonal length that marks a picture box
+  diagonal_angle: [22, 68]
+  scribble_density: 0.17
+  divider_max_thickness_frac: 0.012
+  divider_min_width_frac: 0.10
+  nav_max_width_frac: 0.22
+  nav_min_items: 3
+
+classify:
+  title_ratio: 1.45             # font size vs. the page's body text
+  heading_ratio: 1.30
+  subtitle_ratio: 1.12
+  button_max_height_frac: 0.075
+  button_max_width_frac: 0.34
+  input_max_height_frac: 0.080
+  input_min_width_frac: 0.22
+  input_max_width_frac: 0.80
+  image_min_area_frac: 0.012
+  image_aspect: [0.55, 2.6]
+  card_min_lines: 2
+  footer_band: 0.88
+  nav_band: 0.22
+
+content:
+  language: ar                  # ar | en | auto (auto follows labels/OCR)
+  direction: auto               # auto | rtl | ltr
+  words_per_line: 7.0
+  ocr: false                    # optional tesseract pass on text lines
+  ocr_lang: eng
+  ocr_min_confidence: 55
+
+render:
+  design_width: 1200            # CSS pixels the page is designed at
+  accent: "#2563eb"
+  accent_2: "#7c3aed"
+  ink: "#0f172a"
+  muted: "#475569"
+  surface: "#ffffff"
+  page_bg: "#f8fafc"
+  border: "#e2e8f0"
+  radius: 14
+  min_element_px: 8
