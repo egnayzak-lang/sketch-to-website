@@ -394,7 +394,7 @@ def group_paragraphs(lines: List[TextLine], cfg: Config) -> List[Paragraph]:
             narrower = min(a.box.w, b.box.w)
             if narrower <= 0 or overlap / narrower < 0.55:
                 continue
-            if max(a.box.h, b.box.h) > 1.3 * min(a.box.h, b.box.h):
+            if max(a.box.h, b.box.h) > 1.15 * min(a.box.h, b.box.h):
                 continue
             aligned = (abs(a.box.x0 - b.box.x0) < cfg.segment.paragraph_align_px or
                        abs(a.box.x1 - b.box.x1) < cfg.segment.paragraph_align_px)

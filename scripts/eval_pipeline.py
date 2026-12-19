@@ -121,18 +121,25 @@ def evaluate_sketch(json_path: Path, cfg: Config, examples: Path, write_images: 
     # A label pass the user could type in the app: the Arabic sketch gets one so
     # the generated page shows real Arabic words instead of placeholders.
     if gt.get("direction") == "rtl":
+        used = set()
         for index, item in enumerate(gt["elements"]):
             if not item.get("label"):
                 continue
-            best, best_iou = None, 0.4
+            best, best_score = None, 0.35
             for element in conversion.elements:
-                if element.absorbed:
+                if element.absorbed or element.id in used:
                     continue
                 iou = gt_boxes[index].iou(element.box)
-                if iou > best_iou:
-                    best, best_iou = element, iou
+                if iou < 0.25:
+                    continue
+                score = iou
+                if FAMILY.get(element.kind) == FAMILY.get(item["kind"]):
+                    score += 0.25
+                if score > best_score:
+                    best, best_score = element, score
             if best is not None:
                 labels[best.id] = item["label"]
+                used.add(best.id)
         if labels:
             from sketch2web.pipeline import rerender
             rerender(conversion, labels, cfg)

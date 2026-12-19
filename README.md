@@ -65,22 +65,22 @@ measured there. Full table in [`reports/evaluation.md`](reports/evaluation.md).
 | what | result |
 |---|---|
 | page found and flattened | sheet IoU **0.83** vs. the true paper corners |
-| regions found (IoU ≥ 0.5 vs. ground truth) | precision 0.58, recall 0.61, F1 **0.60** |
+| regions found (IoU ≥ 0.5 vs. ground truth) | precision 0.57, recall 0.61, F1 **0.59** |
 | how tightly a matched region fits | mean IoU **0.88** |
-| region named correctly | **0.84** exact, 0.86 within the same family |
+| region named correctly | **0.85** exact, 0.87 within the same family |
 | drawn layout preserved in the rendered page | IoU **0.84** on 58% of ground-truth boxes |
-| conversion time | **~470 ms** per sketch, one CPU core |
+| conversion time | **~480 ms** per sketch, one CPU core |
 
 The per-sketch spread matters more than the mean:
 
 | sketch | what it is | F1 | render IoU |
 |---|---|---|---|
-| landing | marketing page, header + hero + 3 cards | 0.58 | 0.82 |
+| landing | marketing page, header + hero + 3 cards | 0.52 | 0.82 |
 | landing_scan | the same page as a clean scan, no camera pass | 0.60 | 0.83 |
 | product | product page with thumbnails | 0.61 | 0.86 |
 | arabic_rtl | fully Arabic, right-aligned, real Arabic labels | 0.65 | 0.86 |
 | sparse | title, paragraph, field + button, footer | 0.67 | 0.85 |
-| dashboard | dense admin screen, 20+ regions | 0.48 | 0.84 |
+| dashboard | dense admin screen, 20+ regions | 0.48 | 0.81 |
 
 F1 is measured against my own ground truth, so it partly measures whether the
 pipeline splits regions the same way I did. A dense screen loses most: many
